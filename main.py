@@ -1,3 +1,12 @@
+# 파일 맨 첫 줄
+__import__('pysqlite3')
+import sys
+sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+
+# 그 다음에 나머지 import
+import streamlit as st
+from langchain_chroma import Chroma
+...
 import os
 import tempfile
 

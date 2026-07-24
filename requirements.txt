@@ -12,6 +12,7 @@
 # insted to huggingface
 streamlit
 torchvision
+pysqlite3-binary
 langchain
 langchain-classic
 langchain-core
