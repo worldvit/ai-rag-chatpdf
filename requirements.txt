@@ -1,0 +1,23 @@
+# to use OpenAIEmbeddings
+# langchain
+# langchain-classic
+# langchain-core
+# langchain-openai
+# langchain-chroma
+# langchain-text-splitters
+# chromadb
+# pypdf
+# python-dotenv
+
+# insted to huggingface
+langchain
+langchain-classic
+langchain-core
+langchain-huggingface
+langchain-openai
+langchain-chroma
+langchain-text-splitters
+sentence-transformers # HuggingFace embedding runtime (loads model, pooling, encoding)
+chromadb
+pypdf
+python-dotenv
