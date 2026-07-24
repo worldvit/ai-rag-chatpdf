@@ -10,6 +10,8 @@
 # python-dotenv
 
 # insted to huggingface
+streamlit
+torchvision
 langchain
 langchain-classic
 langchain-core
