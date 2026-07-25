@@ -6,7 +6,7 @@ sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
 # 그 다음에 나머지 import
 import streamlit as st
 from langchain_chroma import Chroma
-...
+
 import os
 import tempfile
 
@@ -29,10 +29,12 @@ load_dotenv()
 st.title("ChatPDF")
 st.write("---")
 
+# OPENAI_API_KEY 
+openai_key = st.text_input('OPENAI_API_KEY',type="password")
+
 # 파일 업로드
 uploaded_file = st.file_uploader("Choose a file", type=["pdf"])
 st.write("---")
-
 
 def pdf_to_document(uploaded_file) -> list[Document]:
     """업로드된 PDF를 임시 파일로 저장한 뒤 Document 리스트로 변환"""
@@ -93,7 +95,7 @@ if uploaded_file is not None:
             ("human", "{input}"),
         ])
 
-        llm = ChatOpenAI(temperature=0)
+        llm = ChatOpenAI(temperature=0,openai_api_key=openai_key)
         combine_docs_chain = create_stuff_documents_chain(llm, prompt)
         qa_chain = create_retrieval_chain(retriever, combine_docs_chain)
 
